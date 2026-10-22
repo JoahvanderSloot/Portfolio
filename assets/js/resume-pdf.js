@@ -16,8 +16,8 @@ window.downloadResumePdf = async function (portfolio, language, translations) {
             try {
                 const cropSize = Math.min(image.naturalWidth, image.naturalHeight);
                 const canvas = document.createElement("canvas");
-                canvas.width = 160;
-                canvas.height = 160;
+                canvas.width = 320;
+                canvas.height = 320;
                 canvas.getContext("2d").drawImage(
                     image,
                     (image.naturalWidth - cropSize) / 2,
@@ -158,14 +158,14 @@ window.downloadResumePdf = async function (portfolio, language, translations) {
         addRect(0, 0, width, 5, pinkColor);
         addRect(width - 184, 5, 184, 4, rgb("B98BFF"));
         addText("SOFTWARE / SYSTEMS / DEVELOPMENT", left, 51, 8, "F1", pinkColor);
-        if (portraitHex) commands.push("q 52 0 0 52 495 767 cm /Portrait Do Q");
+        if (portraitHex) commands.push(`q 84 0 0 84 ${width - right - 84} ${height - 28 - 84} cm /Portrait Do Q`);
         addText(profile.name, left, 91, 29, "F2", textColor);
         addText(`${isDutch ? "Softwareontwikkelaar" : "Software developer"} / ${isDutch ? "Nederland" : "The Netherlands"}`, left, 111, 9, "F1", lilacColor);
-        addText(profile.email, width - right - 181, 76, 8, "F1", mutedColor);
-        addText("github.com/JoahvanderSloot", width - right - 181, 91, 8, "F1", mutedColor);
-        addText("linkedin.com/in/joah-van-der-sloot-73bbab310", width - right - 181, 106, 7, "F1", mutedColor);
-        addLine(131, pinkColor, 0.8);
-        cursorY = 155;
+        addText(profile.email, left, 134, 8, "F1", mutedColor);
+        addText("github.com/JoahvanderSloot", left + 150, 134, 8, "F1", mutedColor);
+        addText("linkedin.com/in/joah-van-der-sloot-73bbab310", left + 270, 134, 8, "F1", mutedColor);
+        addLine(150, pinkColor, 0.8);
+        cursorY = 174;
     };
 
     makeFirstPage();
@@ -215,7 +215,7 @@ window.downloadResumePdf = async function (portfolio, language, translations) {
         objects.push(`<< /Length ${pageCommands.length} >>\nstream\n${pageCommands}\nendstream`);
     });
     if (portraitHex) {
-        objects.push(`<< /Type /XObject /Subtype /Image /Width 160 /Height 160 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /ASCIIHexDecode /Length ${portraitHex.length + 1} >>\nstream\n${portraitHex}>\nendstream`);
+        objects.push(`<< /Type /XObject /Subtype /Image /Width 320 /Height 320 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter [/ASCIIHexDecode /DCTDecode] /Length ${portraitHex.length + 1} >>\nstream\n${portraitHex}>\nendstream`);
     }
     let pdf = "%PDF-1.4\n%PortfolioResume\n";
     const offsets = [0];
