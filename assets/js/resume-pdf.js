@@ -44,6 +44,8 @@ window.downloadResumePdf = async function (portfolio, language, translations) {
         highlights: translations.resume.highlights,
         headline: translations.resume.headline,
         summary: translations.resume.summary,
+        cyberHeadline: translations.resume.cyberHeadline,
+        cyberSummary: translations.resume.cyberSummary,
         focus: translations.resume.focus,
         education: "Opleiding",
         profile: "Profiel",
@@ -58,6 +60,8 @@ window.downloadResumePdf = async function (portfolio, language, translations) {
         highlights: resume.experience[0].highlights,
         headline: resume.headline,
         summary: resume.summary,
+        cyberHeadline: resume.cyberHeadline,
+        cyberSummary: resume.cyberSummary,
         focus: resume.focus,
         education: "Education",
         profile: "Profile",
@@ -157,7 +161,7 @@ window.downloadResumePdf = async function (portfolio, language, translations) {
         addRect(0, 0, width, height, rgb("100E13"));
         addRect(0, 0, width, 5, pinkColor);
         addRect(width - 184, 5, 184, 4, rgb("B98BFF"));
-        addText("SOFTWARE / SYSTEMS / DEVELOPMENT", left, 51, 8, "F1", pinkColor);
+        addText("SOFTWARE / SYSTEMS / CYBERSECURITY", left, 51, 8, "F1", pinkColor);
         if (portraitHex) commands.push(`q 84 0 0 84 ${width - right - 84} ${height - 28 - 84} cm /Portrait Do Q`);
         addText(profile.name, left, 91, 29, "F2", textColor);
         addText(`${isDutch ? "Softwareontwikkelaar" : "Software developer"} / ${isDutch ? "Nederland" : "The Netherlands"}`, left, 111, 9, "F1", lilacColor);
@@ -172,6 +176,8 @@ window.downloadResumePdf = async function (portfolio, language, translations) {
     addSection("00", labels.profile);
     addParagraph(labels.headline, { size: 11, font: "F2", color: lilacColor, after: 5 });
     addParagraph(labels.summary, { size: 8.5, lineHeight: 12.2, after: 3 });
+    addParagraph(labels.cyberHeadline, { size: 11, font: "F2", color: lilacColor, after: 5 });
+    addParagraph(labels.cyberSummary, { size: 8.2, lineHeight: 11.5, after: 4 });
 
     addSection("01", labels.experience);
     const job = resume.experience[0];
@@ -183,8 +189,14 @@ window.downloadResumePdf = async function (portfolio, language, translations) {
 
     addSection("02", labels.education);
     resume.education.forEach((item) => {
-        addParagraph(item.qualification, { size: 9.5, font: "F2", color: textColor, after: 1 });
-        addParagraph(`${item.institution} / ${isDutch ? "Utrecht, Nederland" : item.location} / ${item.dates}`, { size: 8.3, after: 2 });
+        const qualification = isDutch && item.qualification === "Cybersecurity certifications"
+            ? "Cybersecuritycertificeringen"
+            : item.qualification;
+        const location = isDutch
+            ? (item.location === "Utrecht, The Netherlands" ? "Utrecht, Nederland" : (item.location === "Online" ? "Online" : item.location))
+            : item.location;
+        addParagraph(qualification, { size: 9.5, font: "F2", color: textColor, after: 1 });
+        addParagraph(`${item.institution} / ${location} / ${item.dates}`, { size: 8.3, after: 2 });
     });
 
     addSection("03", labels.skills);

@@ -10,12 +10,14 @@ window.PORTFOLIO = {
         location: "The Netherlands",
         email: "joahvandersloot@gmail.com",
         portrait: "assets/images/ProfielFoto.jpeg",
-        intro: "I develop software and interactive systems, with a background in game development and a growing interest in how technology works behind the scenes.",
-        about: "I'm a software developer from the Netherlands, currently splitting my time between my internship at SimCen Land and my Creative Software Development studies. I like understanding how a system works, then making it useful for the people who rely on it. Games are where I first got hooked on programming, and I still enjoy building them, but I'm just as interested in the software and systems behind everyday work. Away from a screen, I'm often at the gym or training kickboxing, reading, watching a good film, or spending time in nature. I enjoy learning how things fit together, whether that's solving a Rubik's Cube, playing chess, or creating a story."
+        intro: "I develop software and interactive systems, with a background in game development. Right now, I am especially focused on cybersecurity and ethical hacking, as that is my main interest at the moment.",
+        about: "I'm a software developer from the Netherlands, currently splitting my time between my internship at SimCen Land and my Creative Software Development studies. I enjoy understanding how a system works and then making it useful for the people who rely on it. Games are where I first got interested in programming, and I still enjoy building them. I'm just as interested in the software and systems behind everyday work.\nCurrently, I'm mainly focused on cybersecurity and ethical hacking. I enjoy finding vulnerabilities, testing applications and servers, and learning how to properly secure systems.\nAway from a screen, I'm often at the gym or training kickboxing, reading, watching a good film, or spending time in nature. I enjoy learning new things and understanding how everything fits together, whether that's solving a Rubik's Cube, playing chess, or creating a story.",
     },
     resume: {
-        headline: "Software developer with a base in game development, and skills ranging from code to general IT.",
+        headline: "Software developer with a base in game development.",
         summary: "I develop software and currently operate simulation systems used in training. My experience combines hands-on system operation with technical design, collaborative project work, and writing code. I am currently studying Creative Software Development and continue to build practical experience through personal and team projects.",
+        cyberHeadline: "Cybersecurity and ethical hacking",
+        cyberSummary: "I focus on identifying and testing vulnerabilities in web applications and servers. My main interest is red team attacking and penetration testing. My cybersecurity skills are backed by multiple certifications earned through Certified Secure.",
         experience: [
             {
                 role: "Software Development and Systems Operation Intern",
@@ -30,11 +32,33 @@ window.PORTFOLIO = {
             }
         ],
         education: [
-            { qualification: "Creative Software Development", institution: "Grafisch Lyceum Utrecht", dates: "2023 – 2027", location: "Utrecht, The Netherlands" }
+            { qualification: "Creative Software Development", institution: "Grafisch Lyceum Utrecht", dates: "2023 – 2027", location: "Utrecht, The Netherlands" },
+            { qualification: "Cybersecurity certifications", institution: "Certified Secure", dates: "2026", location: "Online" }
         ],
         languages: ["Dutch", "English"],
-        focus: ["Software development", "Game development", "Website development", "Design documents", "Technical design", "System operation", "Collaboration"],
+        focus: ["Software development", "Game development", "Website development", "Cybersecurity", "Ethical hacking", "Penetration testing", "Design documents", "Technical design", "System operation", "Collaboration"],
         selectedProjects: ["factsheets-generator", "materiaal-management"]
+    },
+    cyberSecurity: {
+        started: "One month",
+        strength: "Red team attacking and penetration testing",
+        weakerArea: "Network monitoring and reading network dumps",
+        source: "Certified Secure",
+        sourceUrl: "https://www.certifiedsecure.com/",
+        certificates: [
+            { id: "veilig-internet", name: "Veilig Internet", file: "Veilig Internet Certificaat - JvdS.pdf", level: "Foundation", description: "Basic skills for safely using the internet: keeping systems updated and recognizing and resolving common online situations." },
+            { id: "veilig-internet-plus", name: "Veilig Internet Plus", file: "Veilig Internet Plus Certificaat - JvdS.pdf", level: "Foundation", description: "A next step in safe internet use, covering phishing, downloads, email attachments, and secure password handling." },
+            { id: "essential-security", name: "Essential Security", file: "Essential Security Certificaat - JvdS.pdf", level: "Foundation", description: "A practical introduction to application and server security, with SQL Injection and Path Traversal and the Hacker Mindset." },
+            { id: "essential-specialties", name: "Essential Specialties", file: "Essential Specialties Certificaat - JvdS.pdf", level: "Intermediate", description: "Advanced SQL Injection and Path Traversal challenges that apply and test knowledge beyond the Essential Security level." },
+            { id: "security-specialist", name: "Security Specialist", file: "Security Specialist Certificaat - JvdS.pdf", level: "Advanced", description: "Port scanning, software version scanning, Cross Site Scripting, and advanced SQL Injection and Path Traversal." },
+            { id: "web-security-specialist", name: "Web Security Specialist", file: "Web Security Specialist Certificaat - JvdS.pdf", level: "Advanced", description: "JavaScript authentication, identifier-based authentication, Command Injection, PHP uploads, Cross Site Request Forgery, and password guessing." },
+            { id: "server-security-specialist", name: "Server Security Specialist", file: "Server Security Specialist Certificaat - JvdS.pdf", level: "Advanced", description: "UDP port scanning, mail relaying, anonymous uploading, and password guessing on servers." },
+            { id: "forensic-specialist", name: "Forensic Specialist", file: "Forensic Specialist Certificaat - JvdS.pdf", level: "Specialist", description: "Basic digital forensics, network monitoring, identifying attack traces, and analyzing network traffic." },
+            { id: "security-aware-administrator", name: "Security Aware Administrator", file: "Security Aware Administrator Certificaat - JvdS.pdf", level: "Administration", description: "Secure system administration: software updates and safely configuring firewalls." },
+            { id: "security-aware-programmer", name: "Security Aware Programmer", file: "Security Aware Programmer Certificaat - JvdS.pdf", level: "Development", description: "Secure development that prevents SQL Injection, Path Traversal, and Cross Site Scripting through authentication and input validation." },
+            { id: "highlevel-specialist", name: "Highlevel Specialist", file: "Highlevel Specialist Certificaat - JvdS.pdf", level: "Development", description: "Finding vulnerabilities in high-level languages, including PHP, Python, and JavaScript." },
+            { id: "advanced-forensics", name: "Advanced Forensics", file: "Advanced Forensics Certificaat - JvdS.pdf", level: "Advanced specialist", description: "Complex digital forensics: memory dumps, network dumps, and breaking encryptions." }
+        ]
     },
     socials: [
         { label: "GitHub", url: "https://github.com/JoahvanderSloot", icon: "GitHub.png" },
@@ -63,7 +87,18 @@ window.PORTFOLIO = {
             { id: "simulation-systems", name: "System operation", group: "Systems", level: "working", years: 1, professionalExperience: true, description: "During my internship at SimCen Land, I operated simulation systems for military training.", projects: ["factsheets-generator"], symbol: "◉", filterGroup: "Software" },
             { id: "multiplayer", name: "Multiplayer", group: "Networking", level: "practiced", years: 3, description: "I have worked with online rooms and local multiplayer in a few projects. I have always liked multiplayer games most, so I try to expand my skill set in that direction.", projects: ["grapple-battle", "ballpit-chase"], symbol: "♟", filterGroup: "Game" },
             { id: "database", name: "Databases and data handling", group: "Data", level: "practiced", years: 3, professionalExperience: true, description: "I have worked with multiple ways of collecting, storing, and using data in projects, from local storage to online databases.", projects: ["glory-ranking-website", "materiaal-management"], symbol: "▤", filterGroup: "Software" },
-            { id: "php", name: "PHP", group: "Web", level: "practiced", years: 4, description: "I have basic backend and database integration experience using PHP, exclusively in websites.", projects: [], symbol: "{}", filterGroup: "Web" },
+            { id: "php", name: "PHP", group: "Web / Application security", level: "practiced", years: 4, description: "I have basic backend and database integration experience using PHP, and I apply PHP knowledge in secure web application testing.", projects: [], symbol: "{}", filterGroup: ["Web", "Cyber"] },
+            { id: "pentesting", name: "Penetration testing", group: "Red team", level: "working", years: 0.1, projectExperience: true, description: "Hands-on web and server exploitation, vulnerability discovery, and practical testing in Certified Secure challenges.", symbol: "PT", filterGroup: "Cyber" },
+            { id: "sql-injection", name: "SQL Injection", group: "Web exploitation", level: "working", years: 0.1, projectExperience: true, description: "Detecting and preventing SQL Injection vulnerabilities in applications and understanding their impact.", symbol: "SQL", filterGroup: "Cyber" },
+            { id: "path-traversal", name: "Path Traversal", group: "Web exploitation", level: "working", years: 0.1, projectExperience: true, description: "Finding, testing, and mitigating unauthorized file access through path traversal vulnerabilities.", symbol: "../", filterGroup: "Cyber" },
+            { id: "xss", name: "Cross Site Scripting", group: "Web exploitation", level: "working", years: 0.1, projectExperience: true, description: "Understanding and preventing reflected, stored, and other Cross Site Scripting risks.", symbol: "XSS", filterGroup: "Cyber" },
+            { id: "port-scanning", name: "Port and service scanning", group: "Reconnaissance", level: "working", years: 0.1, projectExperience: true, description: "Discovering open ports and identifying exposed services and software versions during authorized assessments.", symbol: "PORT", filterGroup: "Cyber" },
+            { id: "command-injection", name: "Command Injection", group: "Web exploitation", level: "practiced", years: 0.1, projectExperience: true, description: "Understanding how untrusted input reaches system commands and how to prevent command execution.", symbol: "CMD", filterGroup: "Cyber" },
+            { id: "authentication", name: "Authentication and authorization", group: "Application security", level: "working", years: 0.1, projectExperience: true, description: "Testing JavaScript and identifier-based authentication, password handling, session weaknesses, and access control.", symbol: "AUTH", filterGroup: ["Cyber", "Web"] },
+            { id: "csrf", name: "Cross Site Request Forgery", group: "Web exploitation", level: "practiced", years: 0.1, projectExperience: true, description: "Recognizing CSRF attack paths and implementing protections such as validation and request-bound tokens.", symbol: "CSRF", filterGroup: ["Cyber", "Web"] },
+            { id: "secure-config", name: "Secure configuration", group: "System administration", level: "practiced", years: 0.1, projectExperience: true, description: "Keeping software updated and configuring firewalls and server settings to reduce attack surfaces.", symbol: "CFG", filterGroup: "Cyber" },
+            { id: "digital-forensics", name: "Digital forensics", group: "Blue team", level: "practiced", years: 0.1, projectExperience: true, description: "Investigating system traces, memory dumps, network captures, and encrypted material to understand incidents.", symbol: "DF", filterGroup: "Cyber" },
+            { id: "network-analysis", name: "Network analysis", group: "Traffic analysis", level: "developing", years: 0.1, description: "Learning to monitor networks and inspect network traffic to identify attacks and unusual behavior.", symbol: "NET", filterGroup: "Cyber" },
             { id: "arduino", name: "Arduino", group: "Engineering practice", level: "developing", years: 2, professionalExperience: true, description: "I have done a few technical projects with an ESP32 board and Arduino, and I definitely want to explore this more in the future.", symbol: "⌘", filterGroup: "Software" }
         ],
         soft: [
