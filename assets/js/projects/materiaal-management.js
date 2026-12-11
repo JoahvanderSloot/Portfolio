@@ -1,6 +1,7 @@
 (window.PORTFOLIO_PROJECTS ||= []).push({
     id: "materiaal-management",
-    title: "Materiaalmanagement",
+    title: "Inventory management",
+    titleBreakAfter: "Inventory",
     category: "Software",
     year: "2026",
     image: "assets/images/projects/materiaal-management/cover.png",
